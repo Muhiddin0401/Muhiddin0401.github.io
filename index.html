@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Muhiddin Ibrohimov — Python Backend va ML muhandisi</title>
+<meta name="description" content="Muhiddin Ibrohimov: Python Backend, ML/AI va Data Science bo'yicha loyihalar, ko'nikmalar va aloqa.">
+<meta property="og:title" content="Muhiddin Ibrohimov — Python Backend va ML">
+<meta property="og:description" content="Django, mashinali o'qitish, NLP va LLM bo'yicha loyihalar.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230f766e'/><text x='50' y='66' font-size='48' text-anchor='middle' fill='white' font-family='Arial' font-weight='700'>MI</text></svg>">
+<style>
+  :root {
+    --bg: #0b1416; --bg2: #101d20; --card: #132428; --line: #1f3a3f;
+    --text: #e6f0ef; --muted: #9db3b1; --accent: #2dd4bf; --accent2: #14b8a6;
+  }
+  [data-theme="light"] {
+    --bg: #f6faf9; --bg2: #ffffff; --card: #ffffff; --line: #d8e6e4;
+    --text: #102a2c; --muted: #4f6b6a; --accent: #0f766e; --accent2: #0d9488;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font-family: "Inter", "Segoe UI", system-ui, -apple-system, Arial, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; transition: background .25s, color .25s; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 22px; }
+
+  nav { position: sticky; top: 0; z-index: 10; backdrop-filter: blur(10px); background: color-mix(in srgb, var(--bg) 82%, transparent); border-bottom: 1px solid var(--line); }
+  nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; }
+  .logo { font-weight: 800; color: var(--text); letter-spacing: .3px; }
+  .logo span { color: var(--accent); }
+  .links { display: flex; gap: 22px; align-items: center; }
+  .links a { color: var(--muted); font-size: 15px; }
+  .links a:hover { color: var(--accent); text-decoration: none; }
+  #theme { background: none; border: 1px solid var(--line); color: var(--text); border-radius: 8px; padding: 5px 9px; cursor: pointer; font-size: 15px; }
+
+  .hero { padding: 96px 0 72px; }
+  .hello { color: var(--accent); font-weight: 600; font-family: ui-monospace, Consolas, monospace; }
+  h1 { font-size: clamp(36px, 6vw, 60px); line-height: 1.1; margin: 10px 0 14px; }
+  .tagline { font-size: clamp(18px, 2.4vw, 22px); color: var(--muted); max-width: 680px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 30px; }
+  .tag { border: 1px solid var(--line); background: var(--bg2); border-radius: 999px; padding: 4px 12px; font-size: 14px; color: var(--muted); }
+  .btns { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn { display: inline-block; padding: 11px 20px; border-radius: 10px; font-weight: 600; border: 1px solid var(--accent); }
+  .btn.primary { background: var(--accent); color: #04201d; }
+  .btn:hover { text-decoration: none; transform: translateY(-1px); }
+
+  section { padding: 64px 0; border-top: 1px solid var(--line); }
+  h2 { font-size: 28px; margin: 0 0 26px; }
+  h2::before { content: "# "; color: var(--accent); font-family: ui-monospace, Consolas, monospace; }
+  .about { display: grid; grid-template-columns: 1.4fr 1fr; gap: 32px; }
+  .about p { margin: 0 0 14px; color: var(--muted); font-size: 17px; }
+  .facts { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 20px 22px; }
+  .facts div { display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; border-bottom: 1px dashed var(--line); font-size: 15px; }
+  .facts div:last-child { border-bottom: none; }
+  .facts span:first-child { color: var(--muted); }
+
+  .skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 20px 22px; }
+  .card h3 { margin: 0 0 10px; font-size: 18px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip { font-size: 13px; padding: 3px 9px; border-radius: 6px; background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--text); }
+
+  .projects { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
+  .project { display: flex; flex-direction: column; transition: transform .2s, border-color .2s; }
+  .project:hover { transform: translateY(-3px); border-color: var(--accent2); }
+  .project .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+  .project .icon { font-size: 26px; }
+  .project p { color: var(--muted); margin: 0 0 10px; font-size: 15.5px; }
+  .project ul { margin: 0 0 14px; padding-left: 18px; color: var(--muted); font-size: 14.5px; }
+  .project .chips { margin-top: auto; padding-top: 6px; }
+  .metric { display: inline-block; font-weight: 700; color: var(--accent); }
+
+  .edu { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+  .edu h3 { margin: 0 0 4px; }
+  .edu .when { color: var(--muted); font-family: ui-monospace, Consolas, monospace; font-size: 14px; }
+  .edu p { margin: 4px 0 0; color: var(--muted); }
+
+  .contact { text-align: center; }
+  .contact p { color: var(--muted); max-width: 560px; margin: 0 auto 26px; font-size: 17px; }
+  .contact .btns { justify-content: center; }
+  footer { text-align: center; color: var(--muted); font-size: 14px; padding: 28px 0 40px; border-top: 1px solid var(--line); }
+
+  .reveal { opacity: 0; transform: translateY(16px); transition: opacity .6s, transform .6s; }
+  .reveal.show { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } html { scroll-behavior: auto; } }
+  @media (max-width: 760px) {
+    .links a:not(.keep) { display: none; }
+    .about { grid-template-columns: 1fr; }
+    .hero { padding: 64px 0 48px; }
+  }
+</style>
+</head>
+<body>
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#">Muhiddin<span>.</span></a>
+    <div class="links">
+      <a href="#about">Men haqimda</a>
+      <a href="#skills">Ko'nikmalar</a>
+      <a href="#projects">Loyihalar</a>
+      <a href="#contact" class="keep">Aloqa</a>
+      <button id="theme" aria-label="Mavzuni almashtirish">☀️</button>
+    </div>
+  </div>
+</nav>
+
+<header class="hero wrap">
+  <div class="hello">Salom, men</div>
+  <h1>Muhiddin Ibrohimov</h1>
+  <p class="tagline">Python Backend va Machine Learning bo'yicha dasturchi. Django'da ishonchli API'lar quraman, ML va LLM yondashuvlarini esa metrikalar bilan baholab tanlayman.</p>
+  <div class="tags">
+    <span class="tag">Python</span><span class="tag">Django / DRF</span><span class="tag">Machine Learning</span><span class="tag">NLP</span><span class="tag">LLM</span><span class="tag">Data Science</span>
+  </div>
+  <div class="btns">
+    <a class="btn primary" href="#projects">Loyihalarni ko'rish</a>
+    <a class="btn" href="Muhiddin_Ibrohimov_CV.pdf" download>CV yuklab olish</a>
+    <a class="btn" href="https://github.com/Muhiddin0401" target="_blank" rel="noopener">GitHub</a>
+    <a class="btn" href="https://www.linkedin.com/in/muhiddin-ibrohimov-250b28357/" target="_blank" rel="noopener">LinkedIn</a>
+  </div>
+</header>
+
+<section id="about" class="reveal">
+  <div class="wrap">
+    <h2>Men haqimda</h2>
+    <div class="about">
+      <div>
+        <p>O'zbekiston Milliy universitetida Sun'iy intellekt yo'nalishining 4-kursida o'qiyman. O'qish davomida ML algoritmlarini (KNN, DBSCAN, backpropagation, Q-learning) tayyor kutubxonasiz, noldan yozib, ularning ichki ishlashini o'rgandim.</p>
+        <p>Bugun Django va Django REST Framework'da backend tizimlar, LLM va OCR bilan ishlovchi ilovalar va o'zbek tili uchun NLP vositalari ustida ishlayman. Har bir qarorni taxmin bilan emas, o'lchov bilan asoslashni yaxshi ko'raman.</p>
+        <p>Junior Python Backend, ML/AI Engineer yoki Data Scientist sifatida jamoaga qo'shilishga tayyorman.</p>
+      </div>
+      <div class="facts">
+        <div><span>Joylashuv</span><span>Toshkent</span></div>
+        <div><span>Ta'lim</span><span>O'zMU, Sun'iy intellekt</span></div>
+        <div><span>Kurs</span><span>4-kurs</span></div>
+        <div><span>Yo'nalish</span><span>Backend · ML · DS</span></div>
+        <div><span>Tillar</span><span>O'zbek, Ingliz (A2)</span></div>
+        <div><span>Robocontest</span><span>99 ta masala</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills" class="reveal">
+  <div class="wrap">
+    <h2>Ko'nikmalar</h2>
+    <div class="skills">
+      <div class="card"><h3>🐍 Backend</h3><div class="chips">
+        <span class="chip">Python</span><span class="chip">Django 5</span><span class="chip">DRF</span><span class="chip">JWT</span><span class="chip">Swagger</span><span class="chip">SQLite / SQL</span><span class="chip">gunicorn</span><span class="chip">Caddy</span><span class="chip">Cloudflare</span></div></div>
+      <div class="card"><h3>📊 ML va Data Science</h3><div class="chips">
+        <span class="chip">numpy</span><span class="chip">pandas</span><span class="chip">scikit-learn</span><span class="chip">scipy</span><span class="chip">TensorFlow / Keras</span><span class="chip">matplotlib</span><span class="chip">Algoritmlar noldan</span></div></div>
+      <div class="card"><h3>🧠 NLP va LLM</h3><div class="chips">
+        <span class="chip">TF-IDF</span><span class="chip">Word2Vec / FastText</span><span class="chip">NER</span><span class="chip">Embedding'lar</span><span class="chip">Gemini API</span><span class="chip">Tesseract OCR</span><span class="chip">Pydantic</span></div></div>
+      <div class="card"><h3>🛠 Vositalar</h3><div class="chips">
+        <span class="chip">Git / GitHub</span><span class="chip">pytest</span><span class="chip">uv</span><span class="chip">Streamlit</span><span class="chip">Linux</span><span class="chip">python-telegram-bot</span><span class="chip">C++</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="projects" class="reveal">
+  <div class="wrap">
+    <h2>Loyihalar</h2>
+    <div class="projects">
+      <article class="card project">
+        <div class="top"><span class="icon">🧾</span><a href="https://github.com/Muhiddin0401/Check-reader" target="_blank" rel="noopener">GitHub ↗</a></div>
+        <h3>Check-reader</h3>
+        <p>O'zbek va rus tilidagi do'kon cheklari rasmidan mahsulot va narxlarni o'qib, xarajatlarni toifalarga ajratadi.</p>
+        <ul>
+          <li>Gemini Vision, Tesseract + LLM va regex usullari CORD to'plamida solishtirildi</li>
+          <li>Vision + self-correction: dastlabki baholashda Item F1 <span class="metric">92.9%</span> (bazaviy usul 16.7%)</li>
+          <li>Pydantic va summa tekshiruvi, internetsiz testlar, Streamlit demo</li>
+        </ul>
+        <div class="chips"><span class="chip">Gemini</span><span class="chip">OCR</span><span class="chip">Pydantic</span><span class="chip">Streamlit</span></div>
+      </article>
+      <article class="card project">
+        <div class="top"><span class="icon">⚽</span><a href="https://github.com/Muhiddin0401/PFK-Navbahor" target="_blank" rel="noopener">GitHub ↗</a></div>
+        <h3>Navbahor PFK muxlislar sayti</h3>
+        <p>Namangan "Navbahor" klubi muxlislari uchun norasmiy sayt: jadval, o'yinlar, tarkib, jonli hisob va YouTube efirlari.</p>
+        <ul>
+          <li>Ma'lumotlar pfl.uz va YouTube RSS'dan avtomatik yig'iladi va keshlanadi</li>
+          <li>Tarmoq ishlamasa ham sayt oxirgi nusxani ko'rsatadi</li>
+          <li>Ubuntu + gunicorn + Caddy, Cloudflare keshi, <span class="metric">19</span> ta test</li>
+        </ul>
+        <div class="chips"><span class="chip">Django 5.2</span><span class="chip">SQLite</span><span class="chip">Cloudflare</span></div>
+      </article>
+      <article class="card project">
+        <div class="top"><span class="icon">🎓</span><a href="https://github.com/Muhiddin0401/Learning_center" target="_blank" rel="noopener">GitHub ↗</a></div>
+        <h3>Learning Center</h3>
+        <p>O'quv markazini boshqarish uchun REST API va unga ulangan veb-interfeys.</p>
+        <ul>
+          <li>JWT va OTP orqali kirish, admin / o'qituvchi / talaba rollari</li>
+          <li>Yo'qlama, to'lovlar, vazifalar va davr bo'yicha statistika</li>
+          <li>Swagger hujjatlari va API integratsion testlari</li>
+        </ul>
+        <div class="chips"><span class="chip">DRF</span><span class="chip">JWT</span><span class="chip">Swagger</span></div>
+      </article>
+      <article class="card project">
+        <div class="top"><span class="icon">🎯</span><a href="https://github.com/Muhiddin0401/Personal_goal_bot" target="_blank" rel="noopener">GitHub ↗</a></div>
+        <h3>Personal goal bot</h3>
+        <p>Maqsad va bosqichlarga sarflangan vaqtni kuzatuvchi Telegram bot.</p>
+        <ul>
+          <li>Taymer, vaqtni qo'lda qo'shish va progress bar</li>
+          <li>Batafsil va haftalik statistika</li>
+        </ul>
+        <div class="chips"><span class="chip">python-telegram-bot</span><span class="chip">SQLite</span></div>
+      </article>
+      <article class="card project">
+        <div class="top"><span class="icon">🔬</span><a href="https://github.com/Muhiddin0401/Universitetda-SI" target="_blank" rel="noopener">GitHub ↗</a></div>
+        <h3>Universitetdagi SI ishlari</h3>
+        <p>Sun'iy intellekt yo'nalishida yozgan kodlarim: ML algoritmlari noldan, o'zbek tili NLP va RL.</p>
+        <ul>
+          <li>KNN, K-means, DBSCAN, backpropagation faqat numpy'da</li>
+          <li>O'zbekcha NER, Vikipediya korpusida Word2Vec/FastText</li>
+          <li>Q-learning robot va <span class="metric">99</span> ta Robocontest yechimi</li>
+        </ul>
+        <div class="chips"><span class="chip">numpy</span><span class="chip">NLP</span><span class="chip">RL</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="education" class="reveal">
+  <div class="wrap">
+    <h2>Ta'lim</h2>
+    <div class="card edu">
+      <div>
+        <h3>O'zbekiston Milliy universiteti</h3>
+        <div>Bakalavr, Sun'iy intellekt yo'nalishi</div>
+        <p>Mashinali o'qitish, Neyron tarmoqlar, Tabiiy tilga ishlov berish, Berilganlarni intellektual tahlili, Ehtimollik va statistika</p>
+      </div>
+      <div class="when">2023 – hozir · 4-kurs</div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact reveal">
+  <div class="wrap">
+    <h2>Aloqa</h2>
+    <p>Ish taklifi, amaliyot yoki hamkorlik bo'yicha bemalol yozing. Telegram orqali tezroq javob beraman.</p>
+    <div class="btns">
+      <a class="btn primary" href="https://t.me/G071023" target="_blank" rel="noopener">Telegram: @G071023</a>
+      <a class="btn" href="mailto:07102023ghaza@gmail.com">07102023ghaza@gmail.com</a>
+      <a class="btn" href="https://www.linkedin.com/in/muhiddin-ibrohimov-250b28357/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="tel:+998913635383">+998 91 363 53 83</a>
+      <a class="btn" href="Muhiddin_Ibrohimov_Rezyume.pdf" download>Rezyume (1 sahifa)</a>
+    </div>
+  </div>
+</section>
+
+<footer>© <span id="y">2026</span> Muhiddin Ibrohimov</footer>
+
+<script>
+  const root = document.documentElement, btn = document.getElementById('theme');
+  const saved = localStorage.getItem('theme');
+  const setTheme = t => { root.dataset.theme = t; btn.textContent = t === 'light' ? '🌙' : '☀️'; };
+  setTheme(saved || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'));
+  btn.onclick = () => { const t = root.dataset.theme === 'light' ? 'dark' : 'light'; setTheme(t); localStorage.setItem('theme', t); };
+  document.getElementById('y').textContent = new Date().getFullYear();
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('show'); io.unobserve(e.target); } }), { threshold: .12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
